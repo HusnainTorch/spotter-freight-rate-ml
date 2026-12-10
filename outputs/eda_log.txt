@@ -1,0 +1,53 @@
+== shape and dates
+train_test: 48,000 rows, 2025-01-01 to 2025-10-31
+validation: 12,000 rows, 2025-11-01 to 2025-12-31
+
+== data quality (train / validation)
+missing weight                300 /   165
+negative weight               292 /   145
+weight at 47,500 cap         1204 /   301
+missing market_index          374 /   249
+distance at 70 mi floor        48 /    21
+validation rows touching a city never seen in training: 1447 (12.1%)
+validation rows on a lane never seen in training: 12.2%
+
+== quote_signal vs the true rate per mile, by month (train only)
+         spearman_vs_true_rate_per_mile  share_within_3pct
+date                                                      
+2025-01                           0.963              0.978
+2025-02                           0.965              0.980
+2025-03                           0.970              0.981
+2025-04                          -0.963              0.109
+2025-05                          -0.968              0.103
+2025-06                           0.968              0.984
+2025-07                          -0.965              0.096
+2025-08                          -0.022              0.147
+2025-09                           0.967              0.982
+2025-10                          -0.959              0.103
+
+== label-free check: corr(quote_signal, log distance) by month, train + validation
+month
+2025-01   -0.820
+2025-02   -0.816
+2025-03   -0.794
+2025-04    0.809
+2025-05    0.825
+2025-06   -0.798
+2025-07    0.808
+2025-08    0.018
+2025-09   -0.803
+2025-10    0.821
+2025-11    0.009
+2025-12    0.013
+
+== structural model, calendar and market coefficients (log scale)
+log_mi_ex_jump    0.1267
+mi_jump           0.2369
+trend             0.0713
+flatbed           0.0698
+reefer            0.1162
+clean residual sigma: 0.0193
+
+== label anomalies: 677 rows (1.41%), 340 too high (median x3.3), 337 too low (median x0.29)
+
+Figures saved to /home/claude/spotter-freight-rate-ml/outputs/figures
